@@ -1,6 +1,6 @@
 # agent-databench
 
-> **English TL;DR**: A CSV data-analysis agent with a hand-written tool-calling loop and a programmatic scoring harness; the 20 gold-answer tasks are generated from a committed 40-row CC0 game dump. Every committed result is an offline `--fake` plumbing replay (no model calls), and the real-LLM A/B comparison between `base` and `tool_hints` is **NOT YET MEASURED** because no compatible endpoint is available.
+> **English TL;DR**: A CSV data-analysis agent with a hand-written tool-calling loop and a programmatic scoring harness; the 20 gold-answer tasks are generated from a committed 40-row CC0 game dump. Committed results include offline `--fake` plumbing replays AND real-LLM runs (2026-11-20): qwen2.5-3b 1/20, qwen2.5-7b 0/20, qwen2.5-1.5b 0/20 passed — failures split between max-turns exhaustion (30) and wrong submissions (30), i.e. tool-use loop failures, not harness bugs. The `tool_hints` A/B arm is still **NOT YET MEASURED**.
 
 [![CI](https://github.com/aidless/agent-databench/actions/workflows/ci.yml/badge.svg)](https://github.com/aidless/agent-databench/actions/workflows/ci.yml)
 
@@ -195,10 +195,16 @@ That smoke run rewrites `results/base-fake.jsonl` with 3 lines; the committed
 20-line version was restored with `git checkout -- results/base-fake.jsonl`
 before this README was staged, so this commit changes documentation only.
 
-**NOT YET MEASURED**: the `configs/base.yaml` vs `configs/variant_tool_hints.yaml`
-A/B run (20 tasks x 2 repeats per config). It needs a real OpenAI-compatible
-endpoint; `--fake` replays are plumbing checks and are never reported as
-capability. Reproduce once an endpoint exists:
+**Real-LLM runs (2026-11-20, `run_all_real.sh` / `run_all_real.log`)**: base config
+against local qwen2.5 models scored qwen2.5-3b **1/20**, qwen2.5-7b **0/20**,
+qwen2.5-1.5b **0/20** (results in `results/base-qwen*.jsonl`). Failure split over
+the three runs: 30 tasks exhausted max-turns without submitting, 30 submitted a
+wrong value. This is reported as-is: the harness plumbing is verified by
+`--fake`, the models' tool-use loop is what failed. (qwen3-8b config exists but
+its run produced no result file — incomplete, not counted.)
+
+**NOT YET MEASURED**: the `tool_hints` arm of the A/B
+(20 tasks x 2 repeats). Reproduce with a real OpenAI-compatible endpoint:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt

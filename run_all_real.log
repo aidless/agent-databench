@@ -1,0 +1,30 @@
+=== START Fri Nov 20 01:53:07 AM UTC 2026 ===
+--- qwen25-3b (qwen2.5:3b) Fri Nov 20 01:53:07 AM UTC 2026 ---
+[FAIL]  t19  turns=2  gold=1077115946.58 got='346.5619719298752'
+[FAIL]  t20  turns=6  gold='b' got='a'
+
+| config | llm | n | pass_rate | avg_turns | prompt_tok | compl_tok |
+|---|---|---|---|---|---|---|
+| real-qwen25-3b | openai-compat | 20 | 5.0% | 4.9 | 101669 | 9684 |
+
+results -> results/base-qwen25-3b.jsonl
+EXIT=0
+--- qwen25-7b (qwen2.5:7b) Fri Nov 20 01:56:16 AM UTC 2026 ---
+[FAIL]  t19  turns=2  gold=1077115946.58 got='5149.2908343160235'
+[FAIL]  t20  turns=8  gold='b' got=None
+
+| config | llm | n | pass_rate | avg_turns | prompt_tok | compl_tok |
+|---|---|---|---|---|---|---|
+| real-qwen25-7b | openai-compat | 20 | 0.0% | 5.6 | 159028 | 13874 |
+
+results -> results/base-qwen25-7b.jsonl
+EXIT=0
+--- qwen3-8b (qwen3:8b) Fri Nov 20 02:05:34 AM UTC 2026 ---
+EXIT=0
+=== ALL DONE Fri Nov 20 02:20:34 AM UTC 2026 ===
+total 28
+drwxrwxr-x  3 liuzewen liuzewen 4096 Nov 19 18:05 .
+drwxrwxr-x 13 liuzewen liuzewen 4096 Nov 19 17:53 ..
+-rw-rw-r--  1 liuzewen liuzewen 4353 Nov 19 17:56 base-qwen25-3b.jsonl
+-rw-rw-r--  1 liuzewen liuzewen 4294 Nov 19 18:05 base-qwen25-7b.jsonl
+drwxrwxr-x  2 liuzewen liuzewen 4096 Nov 19 17:52 _plumbing_archive
