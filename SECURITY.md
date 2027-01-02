@@ -1,6 +1,15 @@
 # Security Policy
 
-- Report vulnerabilities privately (a GitHub draft security advisory). Do not open a public issue with exploit details.
-- This is a research codebase. There is no SLA and no bug-bounty program.
-- CI runs `python -m pytest tests/ -q` only. It does not scan for secrets. Do not commit API keys, tokens, or private keys.
+## Supported Versions
+
+This is a personal research project; only the latest commit on the default branch is supported.
+
+## Reporting a Vulnerability
+
+If you discover a security issue, please **open a private GitHub security advisory** via this repository's **Security → Report a vulnerability** button (https://github.com/aidless/agent-databench/security/advisories/new), or contact the maintainer through their GitHub profile. Please do not open a public issue for exploit details.
+
+You can expect an initial response within 7 days.
+
+## Local execution
+
 - `run_python` is a subprocess with a timeout and an output cap. It is not a sandbox. See `FAILURE_MODES.md`.

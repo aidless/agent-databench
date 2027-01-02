@@ -36,7 +36,7 @@ def test_readme_problem_is_three_lines():
     assert lines[4:7] == [
         "A tool-calling agent answers one question about a CSV by running Python and submitting a string.",
         "The repo holds 20 questions with answers computed from a committed file of 40 data rows, and a harness that logs pass/fail, turns, and token counts.",
-        "That is a measurement rig for this loop. It is not a general test of data analysis, and it does not include a live model score.",
+        "That is a measurement rig for this loop. It is not a general test of data analysis, and the offline check does not measure a live model score.",
     ]
     assert lines[7] == ""
 

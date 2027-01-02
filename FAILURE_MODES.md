@@ -77,4 +77,4 @@ Each question is one aggregation. The set has no dirty rows, missing columns, jo
 
 ## Not in this file
 
-There is no base-versus-`tool_hints` delta, no model name, and no noise floor. Those need a live run committed with the config, the model id, and the date. Until then the summary is: no live score.
+The archived base rows carry model labels. There is no matched base-versus-`tool_hints` delta and no noise floor. The offline check provides no live score. Those need a live run committed with the config, the model id, and the date. Until then the summary is: no live score.

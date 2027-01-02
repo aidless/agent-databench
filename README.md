@@ -4,7 +4,7 @@
 
 A tool-calling agent answers one question about a CSV by running Python and submitting a string.
 The repo holds 20 questions with answers computed from a committed file of 40 data rows, and a harness that logs pass/fail, turns, and token counts.
-That is a measurement rig for this loop. It is not a general test of data analysis, and it does not include a live model score.
+That is a measurement rig for this loop. It is not a general test of data analysis, and the offline check does not measure a live model score.
 
 The CI badge is the offline pytest job in `.github/workflows/ci.yml`. It is not a model score. This repo has no package metadata and no publish workflow.
 
@@ -42,6 +42,8 @@ cp .env.example .env
 
 ## What a score does not prove
 
+这里所说的沙箱是**进程级**约束，**不是**安全边界。只应在外部隔离环境中运行不受信任的代码。
+
 - A row with `"llm": "fake"`, including `results/base-fake.jsonl`, does not measure a model.
 - A live `passed: true` means the submitted string met `score_answer`. The judge does not read the transcript, so it does not mean the method was right.
 - `run_python` starts in a temp copy of `data/`. A relative open of `tasks/tasks.jsonl` fails. An absolute path can still read the answer key, `.env`, and any other file the OS user can read. A live pass does not prove the model computed the answer.
@@ -69,6 +71,10 @@ To rebuild from a dump you already have, then refresh the gold file:
 
 `read_file` may only read a file inside `data/`. `run_python` is a subprocess with a 15s timeout, a 4000-character output cap, and environment variables whose names contain `KEY`, `TOKEN`, `SECRET`, or `PASSWORD` removed. It is not a security boundary.
 
+## Historical records
+
+The three `results/base-qwen25-*.jsonl` files contain earlier model outputs. They are retained as records. The offline command does not rerun those models. No matching tool-hints comparison or dated run manifest is supplied here.
+
 ## Tests and counts
 
 | What | Count | Locked by |
@@ -78,3 +84,5 @@ To rebuild from a dump you already have, then refresh the gold file:
 | CI command | `python -m pytest tests/ -q` | `.github/workflows/ci.yml`, README, CONTRIBUTING |
 
 The fake end-to-end test runs all 20 questions. Adding a test does not require an edit to CI. Changing the gold file without `build_tasks.py`, or changing the pytest command in only one of the README, CONTRIBUTING, and the workflow, fails the drift tests.
+
+[Earlier technical notes and dated results](https://github.com/aidless/agent-databench/blob/c96a03bb6e60653efe30781a89ebac0292f0202e/README.md)
